@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h2 class="logo">TravelExplorer.</h2>
+        <div class="nav-links">
+            <button class="active" onclick="showSection('home', this)">Home</button>
+            <button onclick="showSection('destinations', this)">Destinations</button>
+            <button onclick="showSection('about', this)">About</button>
+            <button onclick="showSection('contact', this)">Contact</button>
+        </div>
+    </nav>
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Discover Your Next Great Adventure</h1>
+            <p>Explore beautiful destinations and create unforgettable memories.</p>
+            <button class="explore" onclick="showSection('destinations')">
+                Explore Destinations
+            </button>
+        </div>
+    </section>
+    <!-- Destinations Section -->
+    <section id="destinations" class="section">
+        <h2>Popular Destinations</h2>
+        <p class="subtitle">Explore some of the world's most beautiful places.</p>
+        <div class="cards">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800" alt="Paris">
+                <h3>Paris, France</h3>
+                <p>Experience the beauty and romance of Paris.</p>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800" alt="Bali">
+                <h3>Bali, Indonesia</h3>
+                <p>Enjoy tropical beaches and peaceful landscapes.</p>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800" alt="Switzerland">
+                <h3>Switzerland</h3>
+                <p>Discover mountains and breathtaking views.</p>
+            </div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section id="about" class="section about">
+        <h2>About Travel Explorer</h2>
+        <div class="about-content">
+            <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1000" alt="Travel landscape">
+            <div>
+                <h3>Explore More, Experience More</h3>
+                <p>
+                    Travel Explorer helps you discover amazing destinations
+                    around the world. From beautiful beaches to peaceful
+                    mountains, find inspiration for your next journey.
+                    Start exploring and make every trip memorable.
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+        <h2>Contact Us</h2>
+        <p class="subtitle">Have questions? We would love to hear from you.</p>
+
+        <form onsubmit="sendMessage(event)">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit" class="explore">Send Message</button>
+        </form>
+    </section>
+    <footer>
+        <p>© 2026 Travel Explorer. All Rights Reserved.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
