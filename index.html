@@ -7,78 +7,144 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <nav class="navbar">
-        <h2 class="logo">TravelExplorer.</h2>
-        <div class="nav-links">
-            <button class="active" onclick="showSection('home', this)">Home</button>
-            <button onclick="showSection('destinations', this)">Destinations</button>
-            <button onclick="showSection('about', this)">About</button>
-            <button onclick="showSection('contact', this)">Contact</button>
-        </div>
-    </nav>
-    <!-- Home Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1>Discover Your Next Great Adventure</h1>
-            <p>Explore beautiful destinations and create unforgettable memories.</p>
-            <button class="explore" onclick="showSection('destinations')">
-                Explore Destinations
-            </button>
-        </div>
-    </section>
-    <!-- Destinations Section -->
-    <section id="destinations" class="section">
-        <h2>Popular Destinations</h2>
-        <p class="subtitle">Explore some of the world's most beautiful places.</p>
-        <div class="cards">
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800" alt="Paris">
-                <h3>Paris, France</h3>
-                <p>Experience the beauty and romance of Paris.</p>
-            </div>
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800" alt="Bali">
-                <h3>Bali, Indonesia</h3>
-                <p>Enjoy tropical beaches and peaceful landscapes.</p>
-            </div>
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800" alt="Switzerland">
-                <h3>Switzerland</h3>
-                <p>Discover mountains and breathtaking views.</p>
-            </div>
-        </div>
-    </section>
-    <!-- About Section -->
-    <section id="about" class="section about">
-        <h2>About Travel Explorer</h2>
-        <div class="about-content">
-            <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1000" alt="Travel landscape">
-            <div>
-                <h3>Explore More, Experience More</h3>
-                <p>
-                    Travel Explorer helps you discover amazing destinations
-                    around the world. From beautiful beaches to peaceful
-                    mountains, find inspiration for your next journey.
-                    Start exploring and make every trip memorable.
-                </p>
-            </div>
-        </div>
-    </section>
-    <!-- Contact Section -->
-    <section id="contact" class="section contact">
-        <h2>Contact Us</h2>
-        <p class="subtitle">Have questions? We would love to hear from you.</p>
 
-        <form onsubmit="sendMessage(event)">
-            <input type="text" placeholder="Your Name" required>
-            <input type="email" placeholder="Your Email" required>
-            <textarea placeholder="Your Message" rows="5" required></textarea>
-            <button type="submit" class="explore">Send Message</button>
-        </form>
-    </section>
+    <header class="navbar" id="navbar">
+        <a href="#home" class="logo">Travel<span>Explorer</span></a>
+
+        <nav class="nav-links">
+            <button class="active" data-page="home">Home</button>
+            <button data-page="destinations">Destinations</button>
+            <button data-page="about">About</button>
+            <button data-page="contact">Contact</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HOME SECTION -->
+        <section class="page" id="home">
+
+            <div class="hero">
+                <div class="hero-content">
+                    <p class="tagline">EXPLORE THE WORLD</p>
+                    <h1>Discover Your Next Great Adventure</h1>
+                    <p>Travel to beautiful destinations, explore new cultures and create memories that last forever.</p>
+                    <button class="primary-btn" data-open-page="destinations">Explore Destinations</button>
+                </div>
+            </div>
+
+            <section class="home-info">
+                <p class="section-tag">TRAVEL WITH US</p>
+                <h2>Make Every Journey Special</h2>
+                <p>From peaceful beaches to beautiful mountains, discover places that make every trip unforgettable.</p>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Beautiful Places</h3>
+                        <p>Explore amazing destinations around the world.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>New Experiences</h3>
+                        <p>Discover different cultures and exciting adventures.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Happy Memories</h3>
+                        <p>Make every trip a memorable experience.</p>
+                    </div>
+                </div>
+            </section>
+
+        </section>
+
+        <!-- DESTINATIONS SECTION -->
+        <section class="page" id="destinations">
+
+            <div class="section-heading">
+                <p class="section-tag">EXPLORE THE WORLD</p>
+                <h1>Popular Destinations</h1>
+                <p>Find your next favourite travel destination.</p>
+            </div>
+
+            <div class="destination-grid">
+
+                <article class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800" alt="Paris">
+                    <div class="card-info">
+                        <h2>Paris, France</h2>
+                        <p>Experience beautiful streets and iconic landmarks.</p>
+                    </div>
+                </article>
+
+                <article class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800" alt="Bali">
+                    <div class="card-info">
+                        <h2>Bali, Indonesia</h2>
+                        <p>Enjoy peaceful beaches and tropical landscapes.</p>
+                    </div>
+                </article>
+
+                <article class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800" alt="Switzerland">
+                    <div class="card-info">
+                        <h2>Switzerland</h2>
+                        <p>Discover beautiful mountains and scenic views.</p>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="page" id="about">
+
+            <div class="about-container">
+
+                <div class="about-image"></div>
+
+                <div class="about-content">
+                    <p class="section-tag">ABOUT US</p>
+                    <h1>Travel Beyond Ordinary</h1>
+                    <p>Travel Explorer is designed for people who love discovering new places and experiencing the beauty of the world.</p>
+                    <p>Our goal is to make exploring destinations simple, enjoyable and inspiring. Every journey begins with a new adventure.</p>
+                    <button class="primary-btn" data-open-page="contact">Contact Us</button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="page" id="contact">
+
+            <div class="contact-container">
+
+                <div class="section-heading">
+                    <p class="section-tag">GET IN TOUCH</p>
+                    <h1>Let's Plan Your Journey</h1>
+                    <p>Have a question? Send us a message.</p>
+                </div>
+
+                <form id="contactForm">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit" class="primary-btn">Send Message</button>
+                    <p id="formMessage"></p>
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
     <footer>
-        <p>© 2026 Travel Explorer. All Rights Reserved.</p>
+        <p>© 2026 Travel Explorer. Explore More. Experience More.</p>
     </footer>
+
     <script src="script.js"></script>
 </body>
 </html>
