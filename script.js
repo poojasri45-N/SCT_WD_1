@@ -1,70 +1,36 @@
-const navbar = document.getElementById("navbar");
-
-const pages = document.querySelectorAll(".page");
-const navButtons = document.querySelectorAll(".nav-links button");
-
-// Scroll to the selected section
-function showPage(pageId) {
-    const target = document.getElementById(pageId);
-
-    if (target) {
-        target.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
+function showSection(id, button) {
+    document.getElementById(id).scrollIntoView({
+        behavior: "smooth"
+    });
+    if (button) {
+        document.querySelectorAll(".nav-links button")
+            .forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
     }
 }
-
-// Navigation button clicks
-navButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        showPage(button.dataset.page);
-    });
-});
-
-// Buttons inside the website
-document.querySelectorAll("[data-open-page]").forEach(button => {
-    button.addEventListener("click", () => {
-        showPage(button.dataset.openPage);
-    });
-});
-
-// Update active navigation item while scrolling
-function updateActiveMenu() {
-    const scrollPosition = window.scrollY + navbar.offsetHeight + 100;
-
-    let currentPage = "home";
-
-    pages.forEach(page => {
-        if (scrollPosition >= page.offsetTop) {
-            currentPage = page.id;
+// Change navbar when scrolling
+window.addEventListener("scroll", function() {
+    const navbar = document.querySelector(".navbar");
+    navbar.classList.toggle("scrolled", window.scrollY > 50);
+    // Highlight the section currently visible
+    let sections = document.querySelectorAll("section[id]");
+    let current = "home";
+    sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 150) {
+            current = section.id;
         }
     });
+    document.querySelectorAll(".nav-links button").forEach(button => {
+        button.classList.remove("active");
 
-    navButtons.forEach(button => {
-        button.classList.toggle(
-            "active",
-            button.dataset.page === currentPage
-        );
+        if (button.textContent.toLowerCase() === current) {
+            button.classList.add("active");
+        }
     });
-}
-
-// Navbar background changes on scroll
-window.addEventListener("scroll", () => {
-    navbar.classList.toggle("scrolled", window.scrollY > 50);
-
-    updateActiveMenu();
-}, { passive: true });
-
-// Set the correct menu item when the website loads
-updateActiveMenu();
-
-// Contact form demonstration
-document.getElementById("contactForm").addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    document.getElementById("formMessage").textContent =
-        "Thank you! Your message has been submitted.";
-
-    this.reset();
 });
+// Contact form demo
+function sendMessage(event) {
+    event.preventDefault();
+    alert("Thank you! Your message has been received.");
+    event.target.reset();
+}
